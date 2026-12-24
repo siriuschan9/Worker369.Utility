@@ -11,7 +11,7 @@
 | ------- | ----- | ----------- |
 | `New-NumberInfo`       | `number`     | This cmdlet can be used to print out formatted numbers while still being sortable.
 | `New-ByteInfo`         | `byte`       | This cmdlet can be used to print out formatted byte numbers while still being sortable.
-| `New-Checkbox`         | `checkbox`   | This cmdlet can be used to print out checkboxs on the terminal.
+| `New-Checkbox`         | `checkbox`   | This cmdlet can be used to print out checkboxes on the terminal.
 | `Show-lineNumber`      | `line`       | This cmdlet simulates `cat -n` linux command.
 | `ConvertFrom-UnixTime` | `from_epoch` | This cmdlet converts from Unix time to a `DateTime` object.
 | `ConvertTo-UnixTime`   | `to_epoch`   | This cmdlet converts a `DateTime` object to Unix time.
@@ -30,11 +30,13 @@
 | `New-CompletionResult` | `-`          | This cmdlet creates a new 'CompletionResult' object.
 | `New-ErrorRecord`      | `-`          | This cmdlet creates a new `ErrorRecord` object.
 | `Pop-ErrorRecord`      | `-`          | This cmdlet removes the last error from the `$Error` collection.
-| `Remove-PSStyle`       | `-`          | This cmdlet strips out Styling ANSI codes from the input.
+| `Remove-PSStyle`       | `psstyle_rm` | This cmdlet strips out Styling ANSI codes from the input.
+| `Remove-UrlEncoding`   | `urlen_rm`   | This cmdlet decodes url-encoded text.
+| `Split-String`         | `str_split`  | This cmdlet splits a string using a delimiter.
 | `Write-Message`        | `-`          | This cmdlet prints out messages either to Progress or Verbose or Output streams.
 | `Format-Column`        | `fcol`       | This cmdlet is a custom implementation of Format-Table that prints border lines.
-| `Format-Html`          | `html`       | This cmdlet prints out a html table from PSObjects in the pipeline.
-| `Format-Json`          | `json`       | This cmdlet prints out prettified JSON document from a JSON string.
+| `Format-Html`          | `fhtml`      | This cmdlet prints out a html table from PSObjects in the pipeline.
+| `Format-Json`          | `fjson`      | This cmdlet prints out prettified JSON document from a JSON string.
 
 
 ## How You Can Learn IP Addressing Using This Module
