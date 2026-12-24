@@ -6,7 +6,7 @@ using System.Numerics;
 
 namespace Worker369.Utility;
 
-public class NumberInfo : IFormattable, IComparable, IComparable<NumberInfo>
+public class NumberInfo : IFormattable, IComparable, IComparable<NumberInfo>, IConvertible
 {
     private static readonly IUnitsProvider _names_provider         = UnitsProvider.NumericUnitNames;
     private static readonly IUnitsProvider _abbreviations_provider = UnitsProvider.NumericUnitAbbreviations;
@@ -161,4 +161,34 @@ public class NumberInfo : IFormattable, IComparable, IComparable<NumberInfo>
             default                          : return "N";
         }
     }
+
+    #region To Support Measure-Object
+
+    public static explicit operator double(NumberInfo n) => (double)n._value;
+
+    public TypeCode GetTypeCode() => TypeCode.Object;
+
+    public string ToString(IFormatProvider provider) =>
+    ToString(GetFormat(), CultureInfo.CurrentCulture);
+
+    public object ToType(Type conversionType, IFormatProvider provider) =>
+    Convert.ChangeType((decimal)_value, conversionType, provider);
+
+    public char ToChar(IFormatProvider provider)         => throw new InvalidCastException();
+    public DateTime ToDateTime(IFormatProvider provider) => throw new InvalidCastException();
+
+    public byte    ToByte(IFormatProvider provider)    => (byte)_value;
+    public sbyte   ToSByte(IFormatProvider provider)   => (sbyte)_value;
+    public short   ToInt16(IFormatProvider provider)   => (short)_value;
+    public ushort  ToUInt16(IFormatProvider provider)  => (ushort)_value;
+    public int     ToInt32(IFormatProvider provider)   => (int)_value;
+    public uint    ToUInt32(IFormatProvider provider)  => (uint)_value;
+    public long    ToInt64(IFormatProvider provider)   => (long)_value;
+    public ulong   ToUInt64(IFormatProvider provider)  => (ulong)_value;
+    public float   ToSingle(IFormatProvider provider)  => (float)_value;
+    public double  ToDouble(IFormatProvider provider)  => (double)_value;
+    public decimal ToDecimal(IFormatProvider provider) => (decimal)_value;
+    public bool    ToBoolean(IFormatProvider provider) => !_value.IsZero;
+
+    #endregion To Support Measure-Object
 }

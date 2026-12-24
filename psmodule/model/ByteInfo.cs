@@ -6,7 +6,7 @@ using System.Numerics;
 
 namespace Worker369.Utility;
 
-public class ByteInfo : IFormattable, IComparable, IComparable<ByteInfo>
+public class ByteInfo : IFormattable, IComparable, IComparable<ByteInfo>, IConvertible
 {
     private static readonly IUnitsProvider _si_names_provider          = UnitsProvider.ByteUnitNames_SI;
     private static readonly IUnitsProvider _si_abbreviations_provider  = UnitsProvider.ByteUnitAbbreviations_SI;
@@ -81,6 +81,7 @@ public class ByteInfo : IFormattable, IComparable, IComparable<ByteInfo>
             default  : return ToNumericString();
         }
     }
+
     public string ToNumericString()
     {
         var format = _settings.Format.Unscaled;
@@ -216,4 +217,34 @@ public class ByteInfo : IFormattable, IComparable, IComparable<ByteInfo>
             default                          : return "N";
         }
     }
+
+    #region To Support Measure-Object
+
+    public static explicit operator double(ByteInfo b) => (double)b._value;
+
+    public TypeCode GetTypeCode() => TypeCode.Object;
+
+    public string ToString(IFormatProvider provider) =>
+    ToString(GetFormat(), CultureInfo.CurrentCulture);
+
+    public object ToType(Type conversionType, IFormatProvider provider) =>
+    Convert.ChangeType((decimal)_value, conversionType, provider);
+
+    public char ToChar(IFormatProvider provider)         => throw new InvalidCastException();
+    public DateTime ToDateTime(IFormatProvider provider) => throw new InvalidCastException();
+
+    public byte    ToByte(IFormatProvider provider)    => (byte)_value;
+    public sbyte   ToSByte(IFormatProvider provider)   => (sbyte)_value;
+    public short   ToInt16(IFormatProvider provider)   => (short)_value;
+    public ushort  ToUInt16(IFormatProvider provider)  => (ushort)_value;
+    public int     ToInt32(IFormatProvider provider)   => (int)_value;
+    public uint    ToUInt32(IFormatProvider provider)  => (uint)_value;
+    public long    ToInt64(IFormatProvider provider)   => (long)_value;
+    public ulong   ToUInt64(IFormatProvider provider)  => (ulong)_value;
+    public float   ToSingle(IFormatProvider provider)  => (float)_value;
+    public double  ToDouble(IFormatProvider provider)  => (double)_value;
+    public decimal ToDecimal(IFormatProvider provider) => (decimal)_value;
+    public bool    ToBoolean(IFormatProvider provider) => !_value.IsZero;
+
+    #endregion To Support Measure-Object
 }
